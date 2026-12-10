@@ -405,6 +405,7 @@ impl OnnxLoader {
     }
 
     fn api(&self) -> anyhow::Result<hf_hub::api::tokio::Api> {
+        crate::tls::install_crypto_provider();
         let mut builder = hf_hub::api::tokio::ApiBuilder::from_env().with_progress(false);
         if let Some(dir) = &self.cache_dir {
             builder = builder.with_cache_dir(dir.clone());

@@ -96,7 +96,7 @@ static NUM_CTX: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)num_ctx\s+(\
 /// Ask Ollama's `/api/show` for the model's `context_length`, falling back
 /// to `num_ctx` in the modelfile parameters. `None` on any failure.
 async fn fetch_ollama_context_length(base_url: &str, model_name: &str) -> Option<u64> {
-    let res = reqwest::Client::new()
+    let res = crate::tls::http_client()
         .post(format!("{base_url}/api/show"))
         .json(&serde_json::json!({ "name": model_name }))
         .send()
