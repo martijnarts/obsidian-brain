@@ -97,7 +97,7 @@ impl OllamaEmbedder {
             explicit_num_ctx: num_ctx,
             preset_name: preset_name.map(str::to_string),
             env: js::process_env(),
-            client: reqwest::Client::new(),
+            client: crate::tls::http_client(),
             state: Mutex::new(State {
                 cached_dim: expected_dim,
                 ..State::default()

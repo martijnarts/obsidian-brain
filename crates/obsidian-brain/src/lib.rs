@@ -8,6 +8,7 @@ pub mod pipeline;
 pub mod resolve;
 pub mod search;
 pub mod store;
+pub mod tls;
 pub mod tools;
 pub mod types;
 pub mod util;
