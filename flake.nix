@@ -22,8 +22,9 @@
           cargoLock.lockFile = ./Cargo.lock;
           nativeBuildInputs = [ pkgs.pkg-config pkgs.makeWrapper ];
           # sqlite-vec links -lsqlite3; the bundled SQLite of rusqlite
-          # resolves its symbols first.
-          buildInputs = [ pkgs.onnxruntime pkgs.sqlite ];
+          # resolves its symbols first. The nixpkgs cargo hook makes
+          # aws-lc-sys link the system AWS-LC.
+          buildInputs = [ pkgs.onnxruntime pkgs.sqlite pkgs.aws-lc ];
           env = ortEnv pkgs;
           postInstall = ''
             wrapProgram $out/bin/obsidian-brain \
